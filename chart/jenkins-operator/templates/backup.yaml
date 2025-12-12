@@ -1,4 +1,4 @@
-{{ if .Values.jenkins.backup.pvc.enabled }}
+{{ if and .Values.jenkins.enabled .Values.jenkins.backup.pvc.enabled }}
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:

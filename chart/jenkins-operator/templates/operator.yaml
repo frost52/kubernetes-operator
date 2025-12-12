@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: {{ include "jenkins-operator.fullname" . }}
+  namespace: {{ .Release.Namespace }}
   labels:
 {{ include "jenkins-operator.labels" . | indent 4 }}
 spec:

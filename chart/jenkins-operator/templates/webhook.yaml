@@ -29,7 +29,6 @@ webhooks:
     - jenkins
     scope: "Namespaced"
   sideEffects: None
-
 ---
 apiVersion: v1
 kind: Service
