@@ -14,7 +14,6 @@ spec:
   issuerRef:
     kind: Issuer
     name: selfsigned
-
 ---
 apiVersion: cert-manager.io/v1
 kind: Issuer
@@ -23,12 +22,11 @@ metadata:
   namespace: {{ .Release.Namespace }}
 spec:
   selfSigned: {}
-
 ---
 apiVersion: v1
 kind: Secret
 metadata:
   name: jenkins-{{ .Values.webhook.certificate.name }}
+  namespace: {{ .Release.Namespace }}
 type: opaque
-
 {{- end }}

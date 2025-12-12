@@ -3,10 +3,13 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
   name: leader-election-rolebinding
+  namespace: {{ .Release.Namespace }}
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
   name: leader-election-role
+  namespace: {{ .Release.Namespace }}
 subjects:
 - kind: ServiceAccount
   name: jenkins-operator
+  namespace: {{ .Release.Namespace }}

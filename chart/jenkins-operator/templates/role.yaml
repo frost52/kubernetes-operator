@@ -9,7 +9,7 @@
   {{- template "jenkins-operator.role" .Values.jenkins.namespace }}
 {{ else }}
   {{- template "jenkins-operator.role" .Release.Namespace }}
-  {{- if ne .Release.Namespace .Values.jenkins.namespace -}}
+  {{- if and .Values.jenkins.enabled (ne .Release.Namespace .Values.jenkins.namespace) -}}
     {{- template "jenkins-operator.role" .Values.jenkins.namespace }}
   {{- end }}
 {{ end }}
